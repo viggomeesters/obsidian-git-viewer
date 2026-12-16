@@ -9,7 +9,7 @@ const main = fs.readFileSync("src/main.ts", "utf8");
 const gitStatus = fs.readFileSync("src/git-status.ts", "utf8");
 const styles = fs.readFileSync("styles.css", "utf8");
 
-assert.equal(packageJson.scripts.build, "node esbuild.config.mjs production");
+assert.equal(packageJson.scripts.build, "tsc --noEmit && node scripts/build.mjs");
 assert.equal(packageJson.scripts.typecheck, "tsc --noEmit");
 assert.equal(packageJson.scripts.lint, "node tests/lint.mjs && eslint . --max-warnings=0");
 assert.equal(manifest.id, "git-viewer");
